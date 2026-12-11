@@ -1,3 +1,6 @@
+**New in 0.3.0:**
+- **Save to Simple Vault.** A file a phone sent has a button beside "Show in folder" (in Share and History) that hands it to Simple Vault, which adds it to a vault, unlocking it first if need be. Only files Simple Share received can be sent.
+
 **New in 0.2.0:**
 - **Phones you allow are remembered.** Leave "Remember this device" ticked and that phone connects by itself whenever sharing is on, from a bookmark or the QR code, with no question. See and forget them in Settings → Allowed devices.
 - **A `.local` address.** Each computer gets its own random name, like `https://k7m3x9p2q.local`, that stays the same when its IP address changes. On Linux it includes a port number (`:47645`). Phones that can't open `.local` names use "Phone can't open it? Use the IP address".

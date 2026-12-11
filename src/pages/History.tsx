@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { ArrowDownLeft, ArrowUpRight, FolderOpen } from "lucide-react";
-import { api, formatBytes, type HistoryEntry } from "../api";
+import { ArrowDownLeft, ArrowUpRight, FolderOpen, Vault } from "lucide-react";
+import { api, errorText, formatBytes, type HistoryEntry } from "../api";
 import { useApp } from "../store";
 import { Button } from "../components/ui/Button";
 import { ConfirmDialog } from "../components/ui/ConfirmDialog";
@@ -16,6 +16,7 @@ const RESULT: Record<HistoryEntry["result"], string> = {
 export function History() {
   const history = useApp((s) => s.history);
   const [confirm, setConfirm] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   return (
     <>
@@ -27,6 +28,11 @@ export function History() {
           </Button>
         )}
       </div>
+      {error && (
+        <p role="alert" className="mb-4 whitespace-pre-wrap rounded-control bg-bad-soft px-3 py-2 text-bad">
+          {error}
+        </p>
+      )}
       {history.length === 0 ? (
         <p className="rounded-panel border border-dashed border-line p-8 text-center text-muted">Nothing yet. Files you send and receive will appear here.</p>
       ) : (
@@ -49,6 +55,11 @@ export function History() {
                   </p>
                 </div>
                 <span className={`rounded-chip px-2 py-0.5 text-xs font-medium ${RESULT[h.result]}`}>{h.result}</span>
+                {first && h.direction === "received" && (
+                  <Button variant="ghost" aria-label="Save to Simple Vault" onClick={() => api.sendToVault(first).catch((e) => setError(errorText(e)))}>
+                    <Vault size={15} aria-hidden />
+                  </Button>
+                )}
                 {first && (
                   <Button variant="ghost" aria-label="Show in folder" onClick={() => void revealItemInDir(first)}>
                     <FolderOpen size={15} aria-hidden />

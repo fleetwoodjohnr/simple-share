@@ -84,6 +84,8 @@ export const api = {
   saveSettings: (settings: Settings) => invoke<Settings>("save_settings", { settings }),
   history: () => invoke<HistoryEntry[]>("history"),
   clearHistory: () => invoke<void>("clear_history"),
+  /** Hands a received file to Simple Vault, which adds it to a vault. */
+  sendToVault: (path: string) => invoke<void>("send_to_vault", { path }),
   fingerprint: () => invoke<string>("fingerprint"),
   resetCertificate: () => invoke<string>("reset_certificate"),
   allowFirewall: () => invoke<View>("allow_firewall"),

@@ -5,6 +5,7 @@ mod firewall;
 mod share;
 mod store;
 mod tray;
+mod vault;
 
 use share::{App, View, lock};
 use simple_share_core::server::Known;
@@ -132,6 +133,17 @@ fn history(app: AppState<'_>) -> Vec<HistoryEntry> {
     lock(&app.history).clone()
 }
 
+/// Hands a received file to Simple Vault, which adds it to a vault. Only a file this app received:
+/// the window cannot name any other.
+#[tauri::command]
+fn send_to_vault(app: AppState<'_>, path: PathBuf) -> Result<(), String> {
+    let received = lock(&app.history).iter().any(|h| h.direction == "received" && h.files.iter().any(|f| f.path.as_ref() == Some(&path)));
+    if !received {
+        return Err("Only files Simple Share received can be sent to Simple Vault.".into());
+    }
+    vault::send(&path)
+}
+
 #[tauri::command]
 fn clear_history(app: AppState<'_>) -> Result<(), String> {
     lock(&app.history).clear();
@@ -256,6 +268,7 @@ fn main() {
             save_settings,
             history,
             clear_history,
+            send_to_vault,
             fingerprint,
             reset_certificate,
             allow_firewall,

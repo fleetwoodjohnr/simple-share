@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { CircleCheck, CircleX, FileUp, FolderOpen, ShieldAlert, Smartphone, X } from "lucide-react";
+import { CircleCheck, CircleX, FileUp, FolderOpen, ShieldAlert, Smartphone, Vault, X } from "lucide-react";
 import { api, errorText, formatBytes } from "../api";
 import { useApp } from "../store";
 import { Button } from "../components/ui/Button";
@@ -206,6 +206,11 @@ export function SharePage() {
                         from {t.device}
                         {t.state !== "failed" && ` · ${formatBytes(t.total)}`}
                       </span>
+                      {t.path && t.state === "saved" && (
+                        <Button variant="ghost" aria-label="Save to Simple Vault" onClick={() => api.sendToVault(t.path!).catch((e) => setError(errorText(e)))}>
+                          <Vault size={14} aria-hidden />
+                        </Button>
+                      )}
                       {t.path && (
                         <Button variant="ghost" aria-label="Show in folder" onClick={() => void revealItemInDir(t.path!)}>
                           <FolderOpen size={14} aria-hidden />

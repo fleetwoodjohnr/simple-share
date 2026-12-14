@@ -105,11 +105,72 @@ or it is refused. You can turn automatic checks off, or check now, in Settings �
 updates. After the first install, updates don't show the Windows or macOS prompts
 again. On Linux, deb and rpm updates ask for your password.
 
-## Screenshots
+## Using Simple Share
 
-| History | Settings |
+The window has three pages, listed down the left side. The dot at the bottom shows
+whether sharing is on.
+
+### Share
+
+* **Start sharing / Stop sharing** opens and closes the only port Simple Share uses.
+* **The QR code and address** connect a new device. **Phone can't open it? Use the IP
+  address** switches to a plain network address.
+* **Devices** lists who is connected. **Forget** (remembered devices) or **Remove**
+  (others) cuts a device off; it has to be allowed again.
+* **Send to phones:** drop files on the box or click **Choose files…**. They appear on
+  every allowed phone. The ✕ takes a file off the list; the file itself is not touched.
+* **Received** lists what phones sent, with buttons to show the file in its folder or
+  to save it into [Simple Vault](https://github.com/fleetwoodjohnr/simple-vault) (when
+  Simple Vault is installed).
+
+### On the phone
+
+Open the link from the QR code and wait for **Allow** on the computer. Then use
+**Choose photos or files** to send, or pick from **From** *your computer* to download.
+
+### History
+
+![History of transfers](docs/screenshots/history.png)
+
+Every transfer, with its direction, device, time, size and result (saved, sent or
+failed, with the reason). The folder button shows a received file. **Clear** empties
+the list only; received files stay where they are.
+
+### Settings
+
+![Settings](docs/screenshots/settings.png)
+
+| Section | What you can change |
 |---|---|
-| ![History of transfers](docs/screenshots/history.png) | ![Settings](docs/screenshots/settings.png) |
+| This computer | The name phones see, the folder for received files (Downloads by default), and **New address…** |
+| Allowed devices | Forget one remembered phone, or all of them |
+| General | Launch at login; start in the tray |
+| Sharing | Stop after 5, 15, 30 or 60 idle minutes; largest file accepted (512 MB to 16 GB); port; notifications |
+| Pairing | The certificate's SHA-256 to compare on the phone; **Reset certificate…** |
+| Firewall | Shown on Linux when relevant: remove the rule Simple Share added |
+| Appearance | Match system, light or dark |
+| About & updates | Version, automatic update checks, **Check now** |
+
+### Tray
+
+The tray (menu bar) icon offers **Open Simple Share**, **Start/Stop sharing** and
+**Quit Simple Share**.
+
+### Where things are kept
+
+`settings.json`, `devices.json` (remembered devices) and `history.json` live in
+`~/.config/dev.simpleshare.app` (Linux), `~/Library/Application Support/dev.simpleshare.app`
+(macOS) or `%APPDATA%\dev.simpleshare.app` (Windows).
+
+## If something doesn't work
+
+* **The phone can't open the address.** Check both are on the same Wi-Fi (not a guest
+  network), then use **Phone can't open it? Use the IP address**.
+* **The phone warns the connection isn't private.** Expected before pairing; see
+  [How it works](#how-it-works).
+* **Nothing connects on Linux or Windows.** The firewall is blocking it: click **Allow**
+  on the Share page, or allow Simple Share on private networks in Windows Firewall.
+* **Sharing stopped by itself.** It does after the idle time set in Settings.
 
 ## Security
 

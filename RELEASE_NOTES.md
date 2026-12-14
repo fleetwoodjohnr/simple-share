@@ -1,3 +1,6 @@
+**New in 0.3.2:**
+- The README is now a full manual: installing, every page and setting, and troubleshooting, with screenshots. The app itself is unchanged.
+
 **New in 0.3.1:**
 - **Save to Simple Vault.** A file a phone sent has a button beside "Show in folder" (in Share and History) that hands it to Simple Vault, which adds it to a vault, unlocking it first if need be. Only files Simple Share received can be sent.
 - Updated `cookie`, `serde_json` and `url` for security advisories published this week (RUSTSEC-2026-0594, -0649, -0650, -0659, -0592).

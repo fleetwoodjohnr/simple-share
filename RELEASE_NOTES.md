@@ -1,3 +1,8 @@
+**New in 0.3.3:**
+- Linux: the Open, Save and folder dialogs are now your desktop's own, so they follow the file
+  manager you chose, such as Simple Files 0.2. They need `xdg-desktop-portal`, which nearly every
+  desktop has; without it, `zenity` is used if installed.
+
 **New in 0.3.2:**
 - The README is now a full manual: installing, every page and setting, and troubleshooting, with screenshots. The app itself is unchanged.
 
